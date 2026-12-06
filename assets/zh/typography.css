@@ -1,0 +1,41 @@
+/* The source typefaces supply the Latin alphabet. The CJK designs supply Han glyphs. */
+@font-face {
+  font-family: "Aerive Chinese Display";
+  src: url("serif-sc.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+  size-adjust: 80%;
+}
+@font-face {
+  font-family: "Aerive Chinese Text";
+  src: url("sans-sc.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  size-adjust: 96%;
+}
+:root:lang(zh-CN) {
+  --font-app-heading: 'Cormorant Garamond', 'Aerive Chinese Display', 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --font-app-sans: 'Manrope', 'Aerive Chinese Text', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-app-mono: var(--font-app-sans);
+}
+/* Match the original two-line question at desktop and mobile type sizes. */
+.booking-dialog h2.mt-3 {
+  max-inline-size: calc(3.5em + 2.5rem);
+}
+
+/* Leave the centre of the header clear for the moving wordmark on tablets. */
+@media (min-width: 768px) and (max-width: 940px) {
+  header nav[aria-label="主导航"] {
+    column-gap: clamp(1rem, 2.5vw, 2.25rem);
+  }
+}
+
+@media (max-width: 767px) and (max-height: 650px) {
+  #mobile-menu {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  #mobile-menu nav {
+    margin-block-start: 1.5rem;
+  }
+}

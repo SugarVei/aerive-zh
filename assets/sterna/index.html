@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#526eae">
+  <meta name="description" content="探索 Sterna ST 214 的客舱，在里斯本飞往东京的航班上，亲自挑选座位与窗景。">
+  <title>Sterna 订座 · AERIVE</title>
+  <link rel="icon" href="../assets/sterna/type/mark.png">
+  <link rel="stylesheet" href="../assets/sterna/booking.css">
+  <script src="../assets/zh/site.js"></script>
+  <script type="module" src="../assets/sterna/booking.js"></script>
+</head>
+<body>
+  <main id="flight" data-stage="exterior">
+    <div id="flight-scene" aria-label="客机与客舱三维视图"></div>
+    <header class="flight-header">
+      <a class="wordmark pill" href="../" data-action="exit" aria-label="返回 AERIVE" title="返回 AERIVE">
+        <img class="star" src="../assets/sterna/type/mark.png" alt="">
+        <img class="brand-name" src="../assets/sterna/type/wordmark.png" alt="Sterna">
+      </a>
+      <div id="flight-status" class="status pill" hidden></div>
+      <div class="route pill"><span>LIS</span><span class="route-arrow">→</span><span>HND</span><span class="slash">/</span><span>1月14日 周四</span></div>
+    </header>
+
+    <section id="introduction" aria-labelledby="flight-title">
+      <div class="headline">
+        <div class="kicker"><i></i>航班 ST 214 <span>/</span> 里斯本飞往东京</div>
+        <h1 id="flight-title">选择你的天空，<em>在此入座。</em></h1>
+      </div>
+      <div class="intro-copy">
+        <p>进入飞机剖面，挑选座位。预订之前，先看看属于你的那扇舷窗外的风景。</p>
+        <div class="intro-actions">
+          <button type="button" class="primary" data-action="map">选择座位 <span>→</span></button>
+          <button type="button" class="scroll-hint" data-action="map">或向下滚动</button>
+        </div>
+      </div>
+      <dl class="flight-facts">
+        <div><dt>起飞</dt><dd>10:25</dd></div>
+        <div><dt>直飞</dt><dd>14小时15分</dd></div>
+        <div><dt>舱位</dt><dd>四种体验，含空中官邸</dd></div>
+      </dl>
+    </section>
+    <section id="scene-content" aria-label="客舱体验"></section>
+    <div id="chapter" aria-hidden="true" hidden></div>
+    <div id="seat-tip" role="tooltip" hidden></div>
+    <nav id="cabins" class="cabin-switch pill" aria-label="舱位选择" hidden></nav>
+    <button type="button" class="back pill" id="previous" data-action="back" hidden></button>
+    <button type="button" class="exit-home" data-action="exit" title="返回 AERIVE" aria-label="返回 AERIVE">返回 AERIVE</button>
+
+    <dialog id="seat-list" aria-labelledby="list-heading">
+      <div class="list-heading"><div><small>ST 214 · LIS → HND</small><h2 id="list-heading">选择座位</h2></div><button type="button" data-action="close-list" class="dismiss" aria-label="关闭座位列表">×</button></div>
+      <div class="seat-legend"><span><i></i>可选</span><span><i></i>已占用</span></div>
+      <div id="seat-grid"></div>
+    </dialog>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <noscript>请启用 JavaScript 以浏览客舱和预订座位。</noscript>
+  </main>
+</body>
+</html>

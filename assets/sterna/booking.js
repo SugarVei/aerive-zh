@@ -295,7 +295,14 @@ let startY;
 flight.addEventListener('touchstart',event=>{startY=event.touches[0].clientY;},{passive:true});
 flight.addEventListener('touchend',event=>{if(stage==='exterior' && startY-event.changedTouches[0].clientY>55) openMap();},{passive:true});
 window.addEventListener('focus', () => void refreshInventory());
-void refreshInventory();
+const entryActions = document.querySelector('.intro-actions');
+entryActions.setAttribute('data-ready', '');
+if (entryActions.getAttribute('aria-busy') === 'true') {
+  entryActions.removeAttribute('aria-busy');
+  openMap();
+} else {
+  void refreshInventory();
+}
 import('./scene.js').then(({createFlightScene}) => {
   scene = createFlightScene(document.getElementById('flight-scene'), {
     onCabinPick: id => {if (stage === 'map') selectCabin(id);},

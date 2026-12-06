@@ -32,6 +32,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #a83c4e;outline-offset:4p
 .intro-copy,.flight-facts{position:absolute;bottom:8.8%;pointer-events:auto}
 .intro-copy{left:5%;max-width:min(38vw,530px)}.intro-copy p{font-size:clamp(16px,1.5vw,24px);line-height:1.62;margin:0 0 32px;color:#28221e;text-shadow:0 1px 8px #fff9}
 .intro-actions{display:flex;align-items:center;gap:25px}
+.intro-actions[aria-busy=true]{opacity:.76}.intro-actions[aria-busy=true] button{cursor:progress}
 .primary,.light-action,.secondary-cta,.dark-action{border-radius:99px;display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:14px 23px;font-size:15px;font-weight:500;min-height:47px}
 .primary{background:var(--red);color:#fff;box-shadow:0 9px 23px #6d273733}.primary:hover{background:var(--dark-red)}
 .intro-actions .primary{min-height:60px;padding:0 30px;font-size:17px}.primary span,.dark-action span{font-size:1.25em;line-height:1}

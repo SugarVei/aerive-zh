@@ -9,7 +9,7 @@
   <link rel="icon" href="../assets/sterna/type/mark.png">
   <link rel="stylesheet" href="../assets/sterna/booking.css">
   <script src="../assets/zh/site.js"></script>
-  <script type="module" src="../assets/sterna/booking.js"></script>
+  <script type="module" src="../assets/sterna/booking.js?v=2"></script>
 </head>
 <body>
   <main id="flight" data-stage="exterior">
@@ -34,6 +34,14 @@
           <button type="button" class="primary" data-action="map">选择座位 <span>→</span></button>
           <button type="button" class="scroll-hint" data-action="map">或向下滚动</button>
         </div>
+        <script>
+          // Accept the first tap even if the booking module is still loading.
+          document.querySelector('.intro-actions').addEventListener('click', function (event) {
+            if (!this.hasAttribute('data-ready') && event.target.closest('[data-action="map"]')) {
+              this.setAttribute('aria-busy', 'true');
+            }
+          }, { once: true });
+        </script>
       </div>
       <dl class="flight-facts">
         <div><dt>起飞</dt><dd>10:25</dd></div>
